@@ -22,16 +22,48 @@
 - postgres
 - swagger
 
-## Instalacão de dependências:
+### Instalacão de dependências:
 
 ```bash
 npm install
 ```
 
-## Crie um usuario admin para usar os endpoints:
+### Crie um usuario admin para usar os endpoints:
 
 ```bash
 npm run createsuperuser
+```
+
+### Comandos Disponíveis
+
+```bash
+# Desenvolvimento
+npm run dev          # Inicia servidor Express com hot-reload
+npm run start        # Inicia servidor Express de produção
+npm run init-bd      # Cria as tabelas
+
+# superuser
+npm run createsuperuser # Cria um superuser
+```
+
+## 📁 Arquitetura do Projeto
+
+```
+api-user-hwt/
+├── src/                         # Diretório principal da API 
+│   ├── config/                  # Configurações do DB
+│   ├── controllers/             # Lógica dos endpoints
+|   ├── erros/                   # Controle de erros para os endpoints
+│   ├── middleware/              # Middlewares (auth)
+│   ├── models/                  # Modelos
+│   ├── routes/                  # Definição das rotas
+|   ├── validations/             # Validações de dados de entrada (email)
+│   └── server.js                # Inicialização do servidor
+├── .env                         # Variáveis de ambiente
+├── .gitignore                   # Arquivos ignorados no Git
+├── Dockerfile                   # Arquivo de inicialização de container
+├── package.json                 # Configuração principal da API
+└── README.md                    # Apresentação do projeto (Markdown)
 ```
 
 ## Documentação no postman:
