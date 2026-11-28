@@ -2,6 +2,7 @@ import 'dotenv/config';
 import inquirer from 'inquirer';
 import { sql } from '../../src/config/db/db.js';
 import bcrypt from "bcrypt";
+import { validateEmail } from '../../src/validations/index.js';
 
 async function createSuperUser(name, email, password, role = 'admin') {
     await sql`INSERT INTO users (name, email, password, role, createdat, updatedat) 
@@ -25,8 +26,9 @@ inquirer.prompt([
         "message": "create a password"
     }
 ]).then(async (res) => {
-    const passwordHash = bcrypt.hashSync(res.password, 10)
+    const passwordHash = bcrypt.hash(res.password, 10)
     try {
+        validateEmail(res.email)
         await createSuperUser(
         res.name,
         res.email,
