@@ -1,0 +1,22 @@
+version: "3.9"
+services:
+    postgresdb:
+      image: postgres:18
+      environment: 
+        POSTGRES_PASSWORD: pedroriguette
+      container_name: meu-postgres
+      networks: 
+        - compose-bridge
+
+    apiuserjwt:
+      image: pedroriguette/apiuserjwt:1.3
+      container_name: api-user-jwt
+      networks: 
+        - compose-bridge
+      ports:
+        - 3000:3000
+
+networks:
+  compose-bridge:
+    driver: bridge
+
