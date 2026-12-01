@@ -22,34 +22,58 @@
 - postgres
 - swagger
 
-### Instalacão de dependências:
+## Instalacão de dependências:
 
 ```bash
 npm install
 ```
 
-### Crie um usuario admin para usar os endpoints:
 
+## Comandos Disponíveis
+
+
+### Antes de iniciar a API, crie o banco de dados e configure as variáveis de ambiente no arquivo .env
+
+1 - Use o comando no psql para criar o banco de dados
+```sql
+CREATE DATABASE apiuserjwt;
+```
+2 - Crie as tabelas
 ```bash
-npm run createsuperuser
+npm run init-bd
+```
+3 - Crie um superuser
+```bash
+npm run create-superuser
 ```
 
-### Comandos Disponíveis
-
+### Iniciando a API
+- Inicia servidor Express com nodemon
 ```bash
-# Desenvolvimento
-npm run dev          # Inicia servidor Express com hot-reload
-npm run start        # Inicia servidor Express de produção
-npm run init-bd      # Cria as tabelas
-
-# superuser
-npm run createsuperuser # Cria um superuser
+npm run dev
 ```
+- Inicia servidor Express de produção
+```bash
+npm run start
+```
+
+### Docker
+- Cria a imagem da API
+```bash
+docker build -t [seu-usuario]/apiuserjwt:[versão] .
+```
+
+- Inicia o container da API e do banco de dados postgreSQL
+```bash
+docker-compose up -d
+```
+
 
 ## 📁 Arquitetura do Projeto
 
 ```
-api-user-hwt/
+api-user-jwt/
+├── scripts/                     # Script para criação de superuser
 ├── src/                         # Diretório principal da API 
 │   ├── config/                  # Configurações do DB
 │   ├── controllers/             # Lógica dos endpoints
@@ -62,6 +86,7 @@ api-user-hwt/
 ├── .env                         # Variáveis de ambiente
 ├── .gitignore                   # Arquivos ignorados no Git
 ├── Dockerfile                   # Arquivo de inicialização de container
+├── docker-compose.yml           # Configuração do docker-compose
 ├── package.json                 # Configuração principal da API
 └── README.md                    # Apresentação do projeto (Markdown)
 ```
