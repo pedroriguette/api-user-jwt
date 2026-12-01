@@ -5,9 +5,12 @@ import bcrypt from "bcrypt";
 import { validateEmail } from '../../src/validations/index.js';
 
 async function createSuperUser(name, email, password, role = 'admin') {
+    const passwordHash = await bcrypt.hash(password, 10);
     await sql`INSERT INTO users (name, email, password, role, createdat, updatedat) 
-        VALUES (${name}, ${email}, ${password}, ${role}, ${new Date()}, ${new Date()})`
+        VALUES (${name}, ${email}, ${passwordHash}, ${role}, ${new Date()}, ${new Date()})`
 }
+
+
 
 inquirer.prompt([
     {
@@ -26,13 +29,13 @@ inquirer.prompt([
         "message": "create a password"
     }
 ]).then(async (res) => {
-    const passwordHash = bcrypt.hash(res.password, 10)
+    
     try {
         validateEmail(res.email)
         await createSuperUser(
         res.name,
         res.email,
-        passwordHash
+        res.password
         )
         console.log(`Superuser criado: ${ res.name }`)
     } catch (err) {
